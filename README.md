@@ -18,7 +18,7 @@ Lors du naufrage du Titanic, tous les passagers n'ont pas eu les mêmes chances 
 
 ## Démarche
 
-![Démarche](images/schema_demarche.png)
+![Démarche](schema_demarche.png)
 
 ## Résultats
 
@@ -44,7 +44,7 @@ Lors du naufrage du Titanic, tous les passagers n'ont pas eu les mêmes chances 
 ## Principaux enseignements
 
 ### Qui a survécu ?
-![Exploration](images/exploration.png)
+![Exploration](exploration.png)
 
 - **Sexe** : 74 % des femmes ont survécu contre 19 % des hommes.
 - **Classe** : 63 % (1ʳᵉ), 47 % (2ᵉ), 24 % (3ᵉ).
@@ -52,7 +52,7 @@ Lors du naufrage du Titanic, tous les passagers n'ont pas eu les mêmes chances 
 - **Âge** : 58 % de survie chez les 0-12 ans, 23 % chez les plus de 60 ans.
 
 ### Famille et cabine
-![Famille et cabine](images/exploration_famille_cabine.png)
+![Famille et cabine](exploration_famille_cabine.png)
 
 - Taille de la famille : seul 30 %, en groupe de 2 à 4 personnes 55-72 %, puis effondrement au-delà. L'effet n'est pas linéaire.
 - La cabine **non renseignée** est un signal (30 % de survie contre 67 % si elle est connue) : exploité avec la variable `HasCabin`.
@@ -61,31 +61,31 @@ Lors du naufrage du Titanic, tous les passagers n'ont pas eu les mêmes chances 
 
 **1. Découpage sans fuite de données**
 
-![Découpage](images/schema_decoupage.png)
+![Découpage](schema_decoupage.png)
 
 **2. Pipeline scikit-learn**
 
-![Pipeline](images/schema_pipeline.png)
+![Pipeline](schema_pipeline.png)
 
 **3. Comparaison de modèles**
 
-![Comparaison](images/comparaison_modeles.png)
+![Comparaison](comparaison_modeles.png)
 
 **4. Évaluation finale**
 
-![Évaluation](images/evaluation_finale.png)
+![Évaluation](evaluation_finale.png)
 
 Rappel des survivants : 0,70, soit environ 3 survivants sur 10 non détectés.
 
 **5. Variables les plus importantes**
 
-![Importance](images/importance_variables.png)
+![Importance](importance_variables.png)
 
 `Title` domine (il résume sexe, âge et statut), puis la classe, la taille de la famille et le prix par personne. `Sex` paraît faible car son information est déjà dans `Title`.
 
 ## Exemples de prédictions
 
-![Exemples](images/exemples_predictions.png)
+![Exemples](exemples_predictions.png)
 
 | Profil | Probabilité de survie |
 |---|---|
