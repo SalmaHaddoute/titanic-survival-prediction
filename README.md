@@ -14,13 +14,13 @@ Lors du naufrage du Titanic, tous les passagers n'ont pas eu les mêmes chances 
 | **Mesures** | Accuracy, F1-score, ROC-AUC |
 | **Point de comparaison** | Prédire « décédé » pour tous donne déjà 61,7 % d'accuracy |
 
-**Notebook : [`Titanic_Prediction_Survie.ipynb`](Titanic_Prediction_Survie.ipynb)** (exécuté, avec une interprétation après chaque étape)
+ **Notebook : [`Titanic_Prediction_Survie.ipynb`](Titanic_Prediction_Survie.ipynb)** (exécuté, avec une interprétation après chaque étape)
 
-##  Démarche
+## Démarche
 
-![Démarche](attachment:schema_demarche.png)
+![Démarche](images/schema_demarche.png)
 
-##  Résultats
+## Résultats
 
 **Validation croisée (5 plis, sur 712 passagers d'entraînement)**
 
@@ -39,12 +39,12 @@ Lors du naufrage du Titanic, tous les passagers n'ont pas eu les mêmes chances 
 | Régression logistique | 0,832 | 0,875 |
 | Gradient Boosting réglé | 0,799 | 0,850 |
 
-> ⚠️ Le Gradient Boosting est le meilleur en validation croisée, mais sur ce petit test la régression logistique fait aussi bien, voire mieux (≈ 6 passagers d'écart sur 179). Un test aussi petit est trop bruité pour départager les deux : **les modèles sont de niveau comparable**, et la régression logistique reste une alternative simple et explicable.
+> Attention : Le Gradient Boosting est le meilleur en validation croisée, mais sur ce petit test la régression logistique fait aussi bien, voire mieux (≈ 6 passagers d'écart sur 179). Un test aussi petit est trop bruité pour départager les deux : **les modèles sont de niveau comparable**, et la régression logistique reste une alternative simple et explicable.
 
 ## Principaux enseignements
 
 ### Qui a survécu ?
-![Exploration](attachment:exploration.png)
+![Exploration](images/exploration.png)
 
 - **Sexe** : 74 % des femmes ont survécu contre 19 % des hommes.
 - **Classe** : 63 % (1ʳᵉ), 47 % (2ᵉ), 24 % (3ᵉ).
@@ -52,40 +52,40 @@ Lors du naufrage du Titanic, tous les passagers n'ont pas eu les mêmes chances 
 - **Âge** : 58 % de survie chez les 0-12 ans, 23 % chez les plus de 60 ans.
 
 ### Famille et cabine
-![Famille et cabine](attachment:exploration_famille_cabine.png)
+![Famille et cabine](images/exploration_famille_cabine.png)
 
 - Taille de la famille : seul 30 %, en groupe de 2 à 4 personnes 55-72 %, puis effondrement au-delà. L'effet n'est pas linéaire.
 - La cabine **non renseignée** est un signal (30 % de survie contre 67 % si elle est connue) : exploité avec la variable `HasCabin`.
 
-##  Méthode
+## Méthode
 
 **1. Découpage sans fuite de données**
 
-![Découpage](attachment:schema_decoupage.png)
+![Découpage](images/schema_decoupage.png)
 
 **2. Pipeline scikit-learn**
 
-![Pipeline](attachment:schema_pipeline.png)
+![Pipeline](images/schema_pipeline.png)
 
 **3. Comparaison de modèles**
 
-![Comparaison](attachment:comparaison_modeles.png)
+![Comparaison](images/comparaison_modeles.png)
 
 **4. Évaluation finale**
 
-![Évaluation](attachment:evaluation_finale.png)
+![Évaluation](images/evaluation_finale.png)
 
 Rappel des survivants : 0,70, soit environ 3 survivants sur 10 non détectés.
 
 **5. Variables les plus importantes**
 
-![Importance](attachment:importance_variables.png)
+![Importance](images/importance_variables.png)
 
 `Title` domine (il résume sexe, âge et statut), puis la classe, la taille de la famille et le prix par personne. `Sex` paraît faible car son information est déjà dans `Title`.
 
-##  Exemples de prédictions
+## Exemples de prédictions
 
-![Exemples](attachment:exemples_predictions.png)
+![Exemples](images/exemples_predictions.png)
 
 | Profil | Probabilité de survie |
 |---|---|
@@ -97,7 +97,7 @@ Rappel des survivants : 0,70, soit environ 3 survivants sur 10 non détectés.
 
 Ce sont des probabilités statistiques tirées d'un événement historique, pas des certitudes individuelles.
 
-##  Limites et pistes
+## Attention : Limites et pistes
 
 - Petit jeu de données (891 passagers) : les écarts de quelques points ne sont pas fiables.
 - Répéter la validation croisée avec plusieurs graines pour départager plus sûrement les modèles.
@@ -105,7 +105,7 @@ Ce sont des probabilités statistiques tirées d'un événement historique, pas 
 - Ajuster le seuil de décision pour mieux détecter les survivants.
 - Sauvegarder le modèle (`joblib`) et créer une application Streamlit.
 
-##  Exécuter le projet
+## ▶ Exécuter le projet
 
 ```bash
 git clone https://github.com/<votre-pseudo>/<nom-du-repo>.git
@@ -117,7 +117,7 @@ jupyter notebook Titanic_Prediction_Survie.ipynb
 ```
 
 Les données sont téléchargées automatiquement depuis [datasciencedojo/datasets](https://github.com/datasciencedojo/datasets) (connexion internet requise).
-Les schémas (`attachment:schema_*.png`) sont des fichiers fixes ; les autres figures sont régénérées à chaque exécution du notebook.
+Les schémas (`images/schema_*.png`) sont des fichiers fixes ; les autres figures sont régénérées à chaque exécution du notebook.
 
 ## Structure
 
